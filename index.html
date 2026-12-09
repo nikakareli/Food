@@ -680,6 +680,12 @@
   .ai-pickrow small{font-size:11.5px;color:var(--muted)}
   .ai-pickrow .pc{font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
   .ai-pickrow:active{background:rgba(0,0,0,.04)}
+  .item .tm{flex:0 0 auto;min-width:44px;padding:4px 0;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+  .yt{flex:0 0 32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#fdecee;color:#c8384f;font-size:12px;text-decoration:none}
+  #progRules .nutbody > div{display:block;padding:6px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+  #progRules .nutbody > div span{display:block}
+  #progRules .nutbody > div .nv{font-weight:500;color:var(--muted);white-space:normal}
+  #progCard{background:var(--brand-soft)}
 </style>
 </head>
 <body>
@@ -747,6 +753,11 @@
   <button class="planbtn" id="todayPlan" hidden>
     <span class="pb-t"><b>დღის გეგმა</b><span id="tpBtnSub"></span></span>
     <span class="pb-prog"><i id="tpBtnBar"></i></span>
+    <span class="arr">›</span>
+  </button>
+
+  <button class="planbtn" id="progCard" hidden>
+    <span class="pb-t"><b>შენი ვარჯიშისა და კვების პროგრამა</b><span>შეეხე და 4 კვირაზე ჩაიწერება გეგმებში</span></span>
     <span class="arr">›</span>
   </button>
 
@@ -962,6 +973,7 @@
         <button class="iconbtn" id="wpNext" aria-label="შემდეგი დღე">›</button>
       </div>
     </header>
+    <details class="card nutcard" id="progRules" hidden></details>
     <section class="card"><div class="tr-tiles" id="wpSum"></div></section>
     <h2 class="tr-h"><span>დაამატე გეგმაში</span><button class="link" id="wpManage">ვარჯიშების სია</button></h2>
     <div class="chips tr-chips" id="wpQuick"></div>
@@ -1373,6 +1385,8 @@
     <div class="field"><label>წყალი (ლიტრი)</label><input id="gW" type="number" inputmode="decimal" step="0.1"></div>
     <button class="primary" id="gSave">შენახვა</button>
 
+    <button class="btn2" id="progReload" style="width:100%;margin-top:16px">ჩემი პროგრამის ჩატვირთვა (ცარიელ დღეებზე)</button>
+
     <h3 style="margin-top:22px">მონაცემების სარეზერვო ასლი</h3>
     <div class="muted">ყველაფერი ამ ტელეფონის ბრაუზერში ინახება. ტელეფონის შეცვლამდე ჩამოტვირთე ასლი.</div>
     <div class="row2" style="margin-bottom:0">
@@ -1645,8 +1659,8 @@ porkribs|ღორის ნეკნები (უმი)|mt|277|15.5|0|23.4|||
 porkribs_b|ღორის ნეკნები (მოხარშული)|mt|369|27|0|29|||ღორი ნეკნი
 porkribs_f|ღორის ნეკნები (გრილზე / შემწვარი)|mt|360|26|0|28.5|||ღორი ნეკნი გრილზე შემწვარი
 lamb|ცხვრის ხორცი (უმი)|mt|282|16.6|0|23.4|||ცხვარი ბატკანი
-lamb_b|ცხვრის ხორცი (მოხარშული)|mt|330|24|0|26|||ცხვარი ბატკანი
-lamb_f|ცხვრის ხორცი (გრილზე / შემწვარი)|mt|339|24|0|27|||ცხვარი ბატკანი გრილზე შემწვარი
+lamb_b|ცხვრის ხორცი (მოხარშული)|mt|294|24.5|0|21|||ცხვარი ბატკანი
+lamb_f|ცხვრის ხორცი (გრილზე / შემწვარი)|mt|294|24.5|0|21|||ცხვარი ბატკანი გრილზე შემწვარი
 rabbit|კურდღელი (უმი)|mt|136|20|0|5.6|||კურდღლის ხორცი
 rabbit_b|კურდღელი (მოხარშული)|mt|197|30.4|0|8.4|||კურდღლის ხორცი
 rabbit_f|კურდღელი (გრილზე / შემწვარი)|mt|188|29|0|8|||კურდღლის ხორცი გრილზე შემწვარი
@@ -1755,9 +1769,6 @@ khach_im|ხაჭაპური იმერული|ge|280|11|28|13.5|70|1 �
 khach_me|ხაჭაპური მეგრული|ge|300|13|25|16|70|1 ნაჭერი|ხაჭაპური
 khach_aj|ხაჭაპური აჭარული|ge|310|12.5|27|17|||ხაჭაპური
 khinkali|ხინკალი (ხორცის)|ge|225|11|24|9.5|60|1 ცალი|
-mtsvadi_p|მწვადი ღორის|ge|300|24|0|22.5|||მწვადი შაშლიკი
-mtsvadi_c|მწვადი ქათმის|ge|190|26|0|9.5|||მწვადი შაშლიკი
-kababi|ქაბაბი|ge|280|18|4|21|||
 chakhokhbili|ჩახოხბილი|ge|140|13|5|8|||
 chakapuli|ჩაქაფული|ge|150|12|3|10|||
 ostri|ოსტრი|ge|160|14|5|9|||
@@ -1770,7 +1781,7 @@ mchadi|მჭადი|ge|226|5.1|48|2.2|80|1 ცალი|
 ghomi|ღომი|ge|80|1.8|17|0.8|||
 churchkhela|ჩურჩხელა (ნიგვზის)|ge|405|5.5|55|19|80|1 ცალი|
 gozinaki|გოზინაყი|ge|520|10|40|38|20|1 ნაჭერი|
-mtsvadi_pork|მწვადი ღორის|ge|280|25|0|20|||მწვადი შაშლიკი ღორი
+mtsvadi_pork|მწვადი ღორის|ge|290|25|0|21|||მწვადი შაშლიკი ღორი
 mtsvadi_beef|მწვადი საქონლის|ge|229|28|0|13|||მწვადი შაშლიკი ძროხა
 mtsvadi_ch|მწვადი ქათმის|ge|208|26|0|11.5|||მწვადი შაშლიკი ქათამი
 kebab|ქაბაბი|ge|280|22|2|20.5|||ქაბაბი ლულა
@@ -1825,6 +1836,7 @@ vermicellic|ვერმიშელი (მოხარშული)|gr|158|5.8
 shoti|შოთი / თონის პური|gr|253|8.5|52|1.2|||შოთი თონის პური
 pita|პიტა|gr|275|9.1|55.7|1.2|60|1 ცალი|
 tofu|ტოფუ|lg|76|8.1|1.9|4.8|||
+chmince|ქათმის ფარში (უმი)|mt|143|17.4|0|8.1|||ქათამი ფარში
 ad_agro_satsebeli|საწებელი მეგრული ცხარე · აგროჰაბი|ad|25.36|0.75|5.53|0.1|15|1 ს/კ|საწებელი მეგრული ცხარე სოუსი აგროჰაბი agrohub
 ad_agro_tkemali|ტყემალი მწვანე · აგროჰაბი|ad|48.78|0.4|10.19|0.02|15|1 ს/კ|ტყემალი მწვანე სოუსი აგროჰაბი agrohub
 ad_castello_beans|Castello კონსერვის ლობიო|ad|142|9|26|1|240|1 ქილა (გადაწურული)|კანელინი cannellini ლობიო კონსერვი castello
@@ -2687,7 +2699,7 @@ ad_chirina_nuggets:,2.2,1,704,,,,,,,,,,,,,,,,,,,
   function getProduct(code) {
     if (products[code]) return products[code];
     if (code && code.startsWith('food-')) {
-      const x = FOODS[code.slice(5)];
+      const x = FOODS[({ mtsvadi_p: 'mtsvadi_pork', mtsvadi_c: 'mtsvadi_ch', kababi: 'kebab' })[code.slice(5)] || code.slice(5)];
       if (x) return { name: x.name, brand: '', per100: x.per100, serving: null, piece: x.piece, pieceLabel: x.pieceLabel, img: '', source: 'builtin', cat: x.cat,
         meta: { ingr: FOOD_INGR[x.id] || '', add: FOOD_ADD[x.id] || (FOOD_INGR[x.id] ? [] : undefined), drink: x.cat === 'dr', alcohol: /^(beer|wine_r|wine_w|chacha)$/.test(x.id), pmeat: /^(sausage|ham|salami|turkeyham|chsausage|bacon|baconf|basturma)$/.test(x.id) } };
     }
@@ -2778,8 +2790,9 @@ ad_chirina_nuggets:,2.2,1,704,,,,,,,,,,,,,,,,,,,
       ul.innerHTML = items.map(i => {
         const tm = new Date(i.t);
         return `<li><button class="item" data-id="${esc(i.id)}">
+          <div class="tm">${pad(tm.getHours())}:${pad(tm.getMinutes())}</div>
           <div class="main"><div class="nm">${esc(i.name)}</div>
-          <div class="sub">${r1(i.grams)} გ · ${pad(tm.getHours())}:${pad(tm.getMinutes())} · ც ${r1(i.p)} · ნ ${r1(i.c)} · ცხ ${r1(i.f)}</div></div>
+          <div class="sub">${r1(i.grams)} გ · ც ${r1(i.p)} · ნ ${r1(i.c)} · ცხ ${r1(i.f)}</div></div>
           <div class="kc">${Math.round(i.kcal)} <small>კკალ</small></div></button></li>`;
       }).join('');
     }
@@ -2893,7 +2906,7 @@ ad_chirina_nuggets:,2.2,1,704,,,,,,,,,,,,,,,,,,,
           <div class="main"><div class="nm">${esc(i.name)}</div>
           <div class="sub">${r1(i.grams)} გ · ც ${r1(i.p)} · ნ ${r1(i.c)} · ცხ ${r1(i.f)}</div></div>
           <div class="kc">${Math.round(i.kcal)} <small>კკალ</small></div></button></li>`).join('') + '</ul>'
-        : `<div class="empty" data-addmeal="${mk}">+ დაამატე ${ml.split(' ')[1]}</div>`;
+        : `<div class="empty" data-addmeal="${mk}">+ დამატება</div>`;
       html += '</div>';
     });
     $('#plMeals').innerHTML = html;
@@ -3355,6 +3368,7 @@ ad_chirina_nuggets:,2.2,1,704,,,,,,,,,,,,,,,,,,,
       ? exercises.slice().sort((a, b) => (use[b.id] || 0) - (use[a.id] || 0)).map(x => `<button class="chip" data-ex="${esc(x.id)}">${esc(x.name)}</button>`).join('')
         + '<button class="chip new" data-new="1">+ ახალი</button>'
       : TR_PRESETS.slice(0, 8).map((p, i) => `<button class="chip" data-pi="${i}">${esc(p[0])}</button>`).join('') + '<button class="chip new" data-new="1">+ სხვა</button>';
+    capChips($('#trQuick'));
     // groups
     const groups = [];
     items.forEach(x => { let g = groups.find(g => g.ex === x.ex); if (!g) groups.push(g = { ex: x.ex, sets: [] }); g.sets.push(x); });
@@ -3368,7 +3382,7 @@ ad_chirina_nuggets:,2.2,1,704,,,,,,,,,,,,,,,,,,,
       if (ex.type === 'time') sub += ` · ${durTxt(gs)}`;
       if (ex.type === 'dist') sub += ` · ${r1(gk)} კმ` + (gs ? ` · ${durTxt(gs)}` : '');
       const gkc = kcalOf(g.sets); if (gkc >= 0.5) sub += ` · ≈${Math.round(gkc)} კკალ`;
-      return `<div class="tr-group"><div class="tr-gh"><button class="tr-name" data-ex="${esc(g.ex)}"><b>${esc(ex.name)}</b><span>${sub}</span></button>
+      return `<div class="tr-group"><div class="tr-gh"><button class="tr-name" data-ex="${esc(g.ex)}"><b>${esc(ex.name)}</b><span>${sub}</span></button>${ytBtn(ex)}
         <button class="tr-plus" data-rep="${esc(g.ex)}" aria-label="იგივე სეტის დამატება">+</button></div>
         <div class="tr-sets">${g.sets.map(x => `<button class="tr-set" data-sid="${esc(x.id)}">${esc(setTxt(ex, x))}</button>`).join('')}</div></div>`;
     }).join('') : '<div class="empty">ამ დღეს ვარჯიში ჯერ არ არის.<br>ზემოთ აირჩიე, რა გააკეთე.</div>';
@@ -3519,7 +3533,7 @@ ad_chirina_nuggets:,2.2,1,704,,,,,,,,,,,,,,,,,,,
       const ex = exById(p.ex) || { name: 'წაშლილი ვარჯიში', type: 'reps' };
       const all = planDone(key, p), before = used[p.ex] || 0, done = Math.max(0, Math.min(p.sets, all - before)); used[p.ex] = before + p.sets;
       const ok = done >= p.sets;
-      return `<div class="wp-row${ok ? ' done' : ''}"><button class="tr-name" data-ex="${esc(p.ex)}"><b>${esc(ex.name)}</b><span>${esc(planTxt(ex, p))}</span></button>
+      return `<div class="wp-row${ok ? ' done' : ''}"><button class="tr-name" data-ex="${esc(p.ex)}"><b>${esc(ex.name)}</b><span>${esc(planTxt(ex, p))}${p.note ? ' · ' + esc(p.note) : ''}</span></button>${ytBtn(ex)}
         <span class="wp-prog">${done}/${p.sets}</span><button class="wp-do" data-pid="${esc(p.id)}" aria-label="დაგეგმილი სეტის ჩაწერა">✓</button></div>`;
     }).join('');
   }
@@ -3543,9 +3557,10 @@ ad_chirina_nuggets:,2.2,1,704,,,,,,,,,,,,,,,,,,,
     const use = {}; Object.values(train).forEach(arr => (arr || []).forEach(x => { use[x.ex] = (use[x.ex] || 0) + 1; }));
     $('#wpQuick').innerHTML = exercises.slice().sort((a, b) => (use[b.id] || 0) - (use[a.id] || 0)).map(x => `<button class="chip" data-ex="${esc(x.id)}">${esc(x.name)}</button>`).join('')
       + '<button class="chip new" data-new="1">+ ახალი</button>';
+    capChips($('#wpQuick'));
     $('#wpList').innerHTML = plan.length ? `<div class="tr-group">${plan.map(p => {
       const ex = exById(p.ex) || { name: 'წაშლილი ვარჯიში', type: 'reps' };
-      return `<div class="wp-row"><button class="tr-name" data-pid="${esc(p.id)}"><b>${esc(ex.name)}</b><span>${esc(planTxt(ex, p))}</span></button><span class="wp-prog">›</span></div>`;
+      return `<div class="wp-row"><button class="tr-name" data-pid="${esc(p.id)}"><b>${esc(ex.name)}</b><span>${esc(planTxt(ex, p))}${p.note ? ' · ' + esc(p.note) : ''}</span></button>${ytBtn(ex)}<span class="wp-prog">›</span></div>`;
     }).join('')}</div>` : '<div class="empty">ამ დღისთვის გეგმა ჯერ არ არის.<br>ზემოთ აირჩიე ვარჯიშები.</div>';
     $('#wpCopy').disabled = $('#wpClear').disabled = !plan.length;
   }
@@ -4944,10 +4959,121 @@ ad_chirina_nuggets:,2.2,1,704,,,,,,,,,,,,,,,,,,,
     const b = e.target.closest('[data-fid]'); if (!b) return;
     closeSheet('#aiSheet'); addTarget = 'log'; openProduct('food-' + b.dataset.fid);
   });
+
+  // ---------- My program (workout + meal plan, loaded once into the planners) ----------
+  const PROG_TR = {"ex": {"ხტომა ხელების გაშლით": ["time", "https://www.youtube.com/results?search_query=jumping+jacks+exercise"], "ხელების და მენჯის წრეები": ["time", "https://www.youtube.com/results?search_query=arm+circles+hip+circles+warm+up"], "ჩაჯდომა": ["reps", "https://www.youtube.com/results?search_query=bodyweight+squat+form"], "აჯიმანია": ["reps", "https://www.youtube.com/results?search_query=push+up+proper+form"], "პლანკა": ["time", "https://www.youtube.com/results?search_query=plank+proper+form"], "აჯიმანია ფეხებით სკამზე": ["reps", "https://www.youtube.com/results?search_query=decline+push+up+form"], "არჩერ აჯიმანია": ["reps", "https://www.youtube.com/results?search_query=archer+push+up+tutorial"], "ღრმა აჯიმანია ჰანტელებზე": ["reps", "https://www.youtube.com/results?search_query=deficit+push+up+on+dumbbells"], "პაიკ აჯიმანია": ["reps", "https://www.youtube.com/results?search_query=pike+push+up+form"], "მხრის ჟიმი ზემოთ": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+shoulder+press+form"], "გვერდითი აწევა": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+lateral+raise+form"], "ალმასისებრი აჯიმანია": ["reps", "https://www.youtube.com/results?search_query=diamond+push+up+form"], "სკამზე ჩაწევა": ["reps", "https://www.youtube.com/results?search_query=chair+dips+triceps"], "ინდური აჯიმანია": ["reps", "https://www.youtube.com/results?search_query=hindu+push+up+wrestlers"], "ხვლიკის სიარული": ["time", "https://www.youtube.com/results?search_query=lizard+crawl+exercise"], "დათვის სიარული": ["time", "https://www.youtube.com/results?search_query=bear+crawl+exercise"], "სელაპის სიარული": ["time", "https://www.youtube.com/results?search_query=seal+walk+exercise"], "გობლეტ ჩაჯდომა": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+goblet+squat+form"], "ბულგარული ჩაჯდომა": ["wreps", "https://www.youtube.com/results?search_query=bulgarian+split+squat+dumbbell"], "რუმინული აწევა ერთ ფეხზე": ["wreps", "https://www.youtube.com/results?search_query=single+leg+romanian+deadlift+dumbbell"], "უკან გაბიჯება": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+reverse+lunge+form"], "ტაძის აწევა ერთ ფეხზე": ["reps", "https://www.youtube.com/results?search_query=single+leg+glute+bridge"], "წვივზე აწევა ერთ ფეხზე": ["reps", "https://www.youtube.com/results?search_query=single+leg+calf+raise"], "იხვის სიარული": ["time", "https://www.youtube.com/results?search_query=duck+walk+exercise"], "ბაყაყის ხტომა": ["reps", "https://www.youtube.com/results?search_query=frog+jumps+exercise"], "ინდური ჩაჯდომა": ["reps", "https://www.youtube.com/results?search_query=hindu+squats+wrestlers"], "სპროლი": ["reps", "https://www.youtube.com/results?search_query=wrestling+sprawl+drill"], "ხტომით გაბიჯება": ["reps", "https://www.youtube.com/results?search_query=jump+lunges+form"], "ერთი ხელით მიზიდვა": ["wreps", "https://www.youtube.com/results?search_query=one+arm+dumbbell+row+form"], "რენეგატ როუ": ["wreps", "https://www.youtube.com/results?search_query=renegade+row+form"], "ორივე ხელით მიზიდვა დახრილად": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+bent+over+row+form"], "უკანა მხრის გაშლა": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+reverse+fly+form"], "პულოვერი იატაკზე": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+pullover+floor"], "სუპერმენი": ["reps", "https://www.youtube.com/results?search_query=superman+exercise+form"], "ბიცეფსი": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+bicep+curl+form"], "ჩაქუჩისებრი ბიცეფსი": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+hammer+curl+form"], "კიბორჩხალას სიარული": ["time", "https://www.youtube.com/results?search_query=crab+walk+exercise"], "ჭიდაობის ხიდი": ["time", "https://www.youtube.com/results?search_query=wrestler+bridge+for+beginners"], "პლანკიდან აჯიმანიამდე": ["reps", "https://www.youtube.com/results?search_query=plank+up+downs+exercise"], "ინჩვორმი აჯიმანიით": ["reps", "https://www.youtube.com/results?search_query=inchworm+push+up"], "ფეხების აწევა წოლით": ["reps", "https://www.youtube.com/results?search_query=lying+leg+raises+form"], "ველოსიპედი (პრესი)": ["reps", "https://www.youtube.com/results?search_query=bicycle+crunch+form"], "რუსული ტრიალი ჰანტელით": ["wreps", "https://www.youtube.com/results?search_query=russian+twist+dumbbell"], "გვერდითი პლანკა": ["time", "https://www.youtube.com/results?search_query=side+plank+form"], "სწრაფი სიარული": ["time", ""], "გაჭიმვა": ["time", "https://www.youtube.com/results?search_query=full+body+stretching+routine+20+minutes"], "თრასტერი": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+thruster+form"], "ბერპი": ["reps", "https://www.youtube.com/results?search_query=burpee+proper+form"], "ჰანტელის სვინგი": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+swing+form"], "სპროლი-ბერპი": ["reps", "https://www.youtube.com/results?search_query=sprawl+burpee"], "ჩაჯდომა „1.5“": ["wreps", "https://www.youtube.com/results?search_query=1.5+rep+squat+dumbbell"], "სკამზე ასვლა": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+step+up+form"], "გვერდითი გაბიჯება": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+lateral+lunge+form"], "კედელთან ჯდომა": ["time", "https://www.youtube.com/results?search_query=wall+sit+exercise"], "არნოლდის ჟიმი": ["wreps", "https://www.youtube.com/results?search_query=arnold+press+form"], "წინ აწევა": ["wreps", "https://www.youtube.com/results?search_query=dumbbell+front+raise+form"], "სიგრძეზე ხტომა": ["reps", "https://www.youtube.com/results?search_query=broad+jump+exercise"], "მუხლებიდან ხტომით ადგომა": ["reps", "https://www.youtube.com/results?search_query=kneeling+jump+exercise"], "სიარული": ["time", ""]}, "days": {"0": [["სიარული", 1, 1800, ""], ["გაჭიმვა", 1, 1200, ""]], "1": [["ხტომა ხელების გაშლით", 1, 120, ""], ["ხელების და მენჯის წრეები", 1, 60, ""], ["ჩაჯდომა", 1, 15, ""], ["აჯიმანია", 1, 10, ""], ["პლანკა", 1, 30, ""], ["აჯიმანია ფეხებით სკამზე", 4, 20, ""], ["არჩერ აჯიმანია", 4, 8, "თითო მხარეს"], ["ღრმა აჯიმანია ჰანტელებზე", 4, 15, "3 წმ ჩაშვება"], ["პაიკ აჯიმანია", 4, 12, "უკანალი მაღლა"], ["მხრის ჟიმი ზემოთ", 4, 20, ""], ["გვერდითი აწევა", 4, 20, ""], ["ალმასისებრი აჯიმანია", 3, 15, ""], ["სკამზე ჩაწევა", 3, 20, ""], ["ინდური აჯიმანია", 4, 20, ""], ["ხვლიკის სიარული", 4, 45, "წინ და უკან, სანამ დრო გავა"], ["დათვის სიარული", 4, 45, ""], ["სელაპის სიარული", 3, 30, ""]], "2": [["ხტომა ხელების გაშლით", 1, 120, ""], ["ხელების და მენჯის წრეები", 1, 60, ""], ["ჩაჯდომა", 1, 15, ""], ["აჯიმანია", 1, 10, ""], ["პლანკა", 1, 30, ""], ["გობლეტ ჩაჯდომა", 4, 25, "3 წმ ჩაშვება, ქვემოთ 1 წმ გაჩერება"], ["ბულგარული ჩაჯდომა", 4, 15, "თითო ფეხზე · უკანა ფეხი სკამზე"], ["რუმინული აწევა ერთ ფეხზე", 4, 12, "თითო მხარეს"], ["უკან გაბიჯება", 3, 15, "თითო მხარეს"], ["ტაძის აწევა ერთ ფეხზე", 3, 20, "თითო მხარეს"], ["წვივზე აწევა ერთ ფეხზე", 3, 25, ""], ["იხვის სიარული", 5, 60, ""], ["ბაყაყის ხტომა", 4, 15, ""], ["ინდური ჩაჯდომა", 4, 50, ""], ["სპროლი", 4, 15, "რაც შეიძლება სწრაფად"], ["ხტომით გაბიჯება", 3, 20, ""]], "3": [["ხტომა ხელების გაშლით", 1, 120, ""], ["ხელების და მენჯის წრეები", 1, 60, ""], ["ჩაჯდომა", 1, 15, ""], ["აჯიმანია", 1, 10, ""], ["პლანკა", 1, 30, ""], ["ერთი ხელით მიზიდვა", 4, 20, "თითო მხარეს · ზემოთ 2 წმ გაჩერება"], ["რენეგატ როუ", 4, 12, "თითო მხარეს"], ["ორივე ხელით მიზიდვა დახრილად", 4, 20, ""], ["უკანა მხრის გაშლა", 4, 20, ""], ["პულოვერი იატაკზე", 3, 20, ""], ["სუპერმენი", 3, 15, "ზემოთ 3 წმ"], ["ბიცეფსი", 4, 15, "3 წმ ჩაშვება"], ["ჩაქუჩისებრი ბიცეფსი", 3, 15, ""], ["კიბორჩხალას სიარული", 4, 45, ""], ["ჭიდაობის ხიდი", 3, 30, "ჯერ ხელებით დაეყრდენი, ნელა"], ["პლანკიდან აჯიმანიამდე", 4, 20, ""], ["ინჩვორმი აჯიმანიით", 3, 10, ""], ["ფეხების აწევა წოლით", 3, 15, "მუცელი (3 წრე)"], ["ველოსიპედი (პრესი)", 3, 30, "მუცელი (3 წრე)"], ["რუსული ტრიალი ჰანტელით", 3, 20, "მუცელი (3 წრე)"], ["გვერდითი პლანკა", 3, 40, "მუცელი (3 წრე) · თითო მხარეს"]], "4": [["სწრაფი სიარული", 1, 2400, ""], ["გაჭიმვა", 1, 900, ""]], "5": [["ხტომა ხელების გაშლით", 1, 120, ""], ["ხელების და მენჯის წრეები", 1, 60, ""], ["ჩაჯდომა", 1, 15, ""], ["აჯიმანია", 1, 10, ""], ["პლანკა", 1, 30, ""], ["თრასტერი", 5, 20, "წრიული (5 წრე) · წრეებს შორის 60 წმ დასვენება"], ["აჯიმანია", 5, 20, "წრიული (5 წრე)"], ["უკან გაბიჯება", 5, 10, "წრიული (5 წრე) · თითო მხარეს"], ["რენეგატ როუ", 5, 10, "წრიული (5 წრე) · თითო მხარეს"], ["ბერპი", 5, 10, "წრიული (5 წრე) · ბოლო წრეში ნაცვლად 20 სპროლი-ბერპი"], ["ჰანტელის სვინგი", 5, 20, "წრიული (5 წრე)"], ["სპროლი", 5, 15, "წრიული (5 წრე)"], ["იხვის სიარული", 5, 45, "წრიული (5 წრე)"], ["პლანკა", 5, 45, "წრიული (5 წრე)"], ["სპროლი-ბერპი", 1, 20, "წრიული (5 წრე) · მხოლოდ ბოლო წრეში · ბერპის ნაცვლად"], ["აჯიმანია", 1, 100, "რაც შეიძლება ნაკლებ სეტში"]], "6": [["ხტომა ხელების გაშლით", 1, 120, ""], ["ხელების და მენჯის წრეები", 1, 60, ""], ["ჩაჯდომა", 1, 15, ""], ["აჯიმანია", 1, 10, ""], ["პლანკა", 1, 30, ""], ["ჩაჯდომა „1.5“", 4, 15, "ორივე ჰანტელით"], ["სკამზე ასვლა", 4, 15, "თითო მხარეს"], ["გვერდითი გაბიჯება", 3, 12, "თითო მხარეს"], ["კედელთან ჯდომა", 3, 60, ""], ["არნოლდის ჟიმი", 4, 15, ""], ["წინ აწევა", 3, 15, ""], ["ინდური ჩაჯდომა", 1, 300, "დროზე, რაც შეიძლება ცოტა გაჩერებით"], ["სიგრძეზე ხტომა", 4, 10, ""], ["მუხლებიდან ხტომით ადგომა", 4, 8, ""], ["ბაყაყის ხტომა", 3, 15, ""]]}, "rules": [["კვირა 1", "როგორც გეგმაშია"], ["კვირა 2", "ძირითად ვარჯიშებზე +1 სეტი ან +3-5 გამეორება"], ["კვირა 3", "დასვენება 30 წმ-მდე, პარასკევს 6 წრე"], ["კვირა 4", "კვირა 3-ის დატვირთვა, სუფთა ტექნიკით"], ["დასვენება სეტებს შორის", "30-45 წმ"], ["ტემპი", "ჩაშვება 3 წამი, რომ 5 კგ-მაც დაღალოს კუნთი"], ["ნაბიჯები", "8-10 ათასი დღეში"], ["ძილი", "7-8 საათი"], ["წყალი", "2.5-3 ლიტრი დღეში"], ["თუ ძალა დაეცა ან ძალიან დაიღალე", "1-2 სეტი მოაკელი"], ["ჭიდაობის ხიდი", "პირველ კვირებში ხელებით დაეყრდენი, კისერს ნუ გადატვირთავ"]]};
+  const PROG_FOOD = {
+ "recipes": [
+  ["r1","ქათამი სოკოთი და ბოსტნეულით",[["chbreast",200],["mushroom",150],["bellpepper",100],["zucchini",100],["onion",50],["garlic",5],["sunoil",5]],"ქათამი 5–6 წთ, მერე ბოსტნეული 7–8 წთ."],
+  ["r2","ქათამი მაწვნისა და ნივრის სოუსით",[["chbreast",250],["sunoil",5],["matsoni",150],["garlic",10],["cilantro",10]],"ქათამი შემწვარი, მაწონი 2 კბილი ნივრით, ქინძი ან კამა."],
+  ["r3","ბოსტნეულის ომლეტი",[["egg",150],["mushroom",100],["zucchini",100],["bellpepper",50],["sulguni",30],["sunoil",5]],"ბოსტნეული 5 წთ, კვერცხი ზემოდან, თავდახურული 5 წთ."],
+  ["r4","ქათმის ფარში ბადრიჯნით",[["chmince",250],["eggplant",150],["tomato",150],["onion",50],["garlic",5],["cilantro",10],["sunoil",5]],"ფარში ხახვით, მერე ბადრიჯანი, მერე პომიდორი 10 წთ."],
+  ["r6","ქათამი ბროკოლით",[["chbreast",200],["broccoli",200],["garlic",10],["sunoil",5]],"ბროკოლი 3 წთ მოხარშული, მერე ქათამთან ერთად 2 წთ."],
+  ["r9","ქათმის კოტლეტები ზუკინით",[["chmince",250],["zucchini",100],["egg",50],["onion",30],["cilantro",10],["sunoil",5]],"ორივე მხარეს 5–6 წთ."],
+  ["r12","ქათმის „შაურმა“ თეფშზე",[["chbreast",200],["sunoil",5],["cabbage",150],["cucumber",100],["tomato",100],["matsoni",80],["garlic",5]],"ქათამი ზოლებად (წიწაკა, ძირა, ნიორი) 6–7 წთ, მაწონი ნივრით."],
+  ["r14","ჰეკი ნივრიანი მაწვნით",[["hake",300],["sunoil",5],["matsoni",150],["garlic",10],["cilantro",10]],"ჰეკი შემწვარი, მაწონი 2 კბილი ნივრით, ქინძი."],
+  ["r15","ქათმის ღვიძლი ხახვით",[["chliver",250],["onion",100],["sunoil",5]],"ხახვი 3–4 წთ, ღვიძლი 8–10 წთ."],
+  ["r11","ხაჭო კიტრით",[["cottage5",200],["cucumber",100],["garlic",5],["cilantro",5],["matsoni",40]],"ნიორი, კამა/ქინძი, მარილი, პილპილი, 2–3 კოვზი მაწონი."],
+  ["s1","სალათი კიტრი-პომიდორი",[["cucumber",150],["tomato",150],["onion",20],["cilantro",10],["sunoil",5]],""],
+  ["s3","ბერძნული სტილის სალათი",[["cucumber",150],["tomato",100],["bellpepper",50],["sulguni",30],["oliveoil",5]],"ორეგანო."],
+  ["s4","სალათი მაწვნით",[["cucumber",150],["tomato",100],["matsoni",50],["garlic",3]],"კამა."],
+  ["s5","მწვანე სალათი",[["lettuce",100],["cucumber",100],["greenonion",15],["lemonjuice",10],["sunoil",5]],""],
+  ["chirbuli","ჩირბული",[["egg",150],["tomato",200],["onion",50],["sunoil",5]],""],
+  ["tunasalad","თინუსის სალათი",[["tuna",130],["egg_boiled",100],["cucumber",150],["tomato",100]],"1 ქილა თინუსი (გადაწურული)."]
+ ],
+ "days": {
+  "1": {"b":[["@r3"],["cottage5",150],["apple",180]], "l":[["@r2"],["potatob",150],["@s1"]], "s":[["kefir",300],["walnut",10]]},
+  "2": {"b":[["oats",50],["banana",120],["walnut",10],["egg_boiled",100],["cottage5",100]], "l":[["@r4"],["@s4"]], "s":[["@r11"],["apple",180],["walnut",10]]},
+  "3": {"b":[["@chirbuli"],["cottage5",150]], "l":[["@r1"],["potatob",150],["@s5"]], "s":[["matsoni",400],["banana",120],["walnut",10]]},
+  "4": {"b":[["@tunasalad"],["apple",180],["banana",120]], "l":[["@r15"],["beansc",150],["pickle",100],["@s3"]], "s":[["kefir",300],["orange",150],["walnut",10]]},
+  "5": {"b":[["egg_fried",138],["cottage5",150],["cucumber",150],["apple",180]], "l":[["@r12"],["bakedpot",150]], "s":[["@r11"],["banana",120],["walnut",10]]},
+  "6": {"b":[["oats",50],["apple",180],["honey",10],["cottage5",150],["egg_boiled",100]], "l":[["@r14"],["potatob",150],["@s1"]], "s":[["matsoni",400],["orange",150],["walnut",10]]},
+  "0": {"b":[["cottage5",250],["honey",10],["blueberry",100],["banana",120],["walnut",10]], "l":[["chbreast_f",190],["eggplant_g",100],["zucchini_g",100],["bakedpot",150],["@s3"],["tkemali",30]], "s":[["kefir",300],["apple",180],["walnut",10]]}
+ }
+};
+  const PROG_FLAG = 'mt_prog_v1', PROG_DAYS = 28;
+  function capChips(el, n = 9) {
+    const cs = [...el.querySelectorAll('.chip:not(.new)')]; if (cs.length <= n + 1 || el.dataset.all) return;
+    cs.slice(n).forEach(c => { c.hidden = true; });
+    el.insertAdjacentHTML('beforeend', `<button class="chip new" data-more="1">მეტი (${cs.length - n})</button>`);
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.chip[data-more]'); if (!b) return;
+    e.stopPropagation(); const el = b.parentElement; el.dataset.all = '1';
+    el.querySelectorAll('.chip[hidden]').forEach(c => { c.hidden = false; }); b.remove();
+  }, true);
+  function ytBtn(ex) { return ex && ex.yt && /^https:\/\//.test(ex.yt) ? `<a class="yt" href="${esc(ex.yt)}" target="_blank" rel="noopener" aria-label="ვიდეო: ${esc(ex.name)}">▶</a>` : ''; }
+  function progExercise(name, type, yt) {
+    let ex = exercises.find(x => x.name === name && x.type === type);
+    if (!ex) {
+      const clash = exercises.some(x => x.name === name);
+      ex = { id: newId(), name: clash ? name + ' (პროგრამა)' : name, type };
+      const same = exercises.find(x => x.name === ex.name && x.type === type);
+      if (same) ex = same; else exercises.push(ex);
+    }
+    if (yt) ex.yt = yt;
+    return ex;
+  }
+  function progRecipe(r) {
+    const [rid, name, items, note] = r, id = 'prog-' + rid;
+    if (!recipes[id]) {
+      const d = { id, name, cooked: '', portions: 1, updated: Date.now(), note,
+        items: items.map(([fid, g]) => { const f = FOODS[fid]; return { id: newId(), code: 'food-' + fid, name: f.name, grams: g, per100: f.per100 }; }) };
+      recipes[id] = d;
+    }
+    const d = recipes[id], c = calcRecipe(d);
+    products['recipe-' + id] = { name: d.name, brand: '', img: '', source: 'recipe', per100: c.per100, piece: r1(c.portionW), pieceLabel: '1 პორცია', serving: null,
+      meta: { ingr: d.items.map(i => `${i.name} — ${r1(i.grams)} გ`).join(', ') + (d.note ? '. ' + d.note : '') } };
+    return { code: 'recipe-' + id, grams: c.cooked };
+  }
+  function loadProgram() {
+    // exercises
+    const exId = {};
+    Object.entries(PROG_TR.ex).forEach(([n, [type, yt]]) => { exId[n] = progExercise(n, type, yt).id; });
+    // recipes
+    const rc = {}; PROG_FOOD.recipes.forEach(r => { rc[r[0]] = progRecipe(r); });
+    let trDays = 0, foodDays = 0;
+    for (let i = 0; i < PROG_DAYS; i++) {
+      const dt = addDays(new Date(), i), key = dayKey(dt), dow = dt.getDay();
+      const tDay = PROG_TR.days[dow] || [];
+      if (tDay.length && !(trplan[key] || []).length) {
+        trplan[key] = tDay.map(([n, sets, val, note]) => {
+          const ex = exercises.find(x => x.id === exId[n]), it = { id: newId(), ex: ex.id, sets };
+          if (ex.type === 'time') it.sec = val; else it.reps = val;
+          if (ex.type === 'wreps') it.kg = 5;
+          if (note) it.note = note;
+          return it;
+        });
+        trDays++;
+      }
+      const fDay = PROG_FOOD.days[dow];
+      if (fDay && !(plans[key] || []).length) {
+        plans[key] = [];
+        Object.entries(fDay).forEach(([meal, list]) => list.forEach(([code, g]) => {
+          let pc = code, grams = g;
+          if (code[0] === '@') { const r = rc[code.slice(1)]; pc = r.code; grams = r.grams; } else pc = 'food-' + code;
+          const p = getProduct(pc); if (!p) return;
+          const x = p.per100, k = grams / 100;
+          plans[key].push({ id: newId(), code: pc, name: p.name, meal, done: false, grams, kcal: x.kcal * k, p: x.p * k, c: x.c * k, f: x.f * k, per100: x, m: scaleMicro(x.m, k) });
+        }));
+        foodDays++;
+      }
+    }
+    try { localStorage.setItem(PROG_FLAG, '1'); } catch (e) {}
+    saveTrain(); saveTrPlan(); saveRecipes(); savePlans(); saveAll();
+    $('#progCard').hidden = true; $('#progRules').hidden = false;
+    render(); renderTrain(); renderTrPlan(); renderRecipes();
+    toast(trDays || foodDays ? `ჩაიტვირთა: ${trDays} დღე ვარჯიში, ${foodDays} დღე კვება` : 'ყველა დღე უკვე დაგეგმილია, არაფერი შეიცვალა');
+  }
+  $('#progRules').innerHTML = `<summary><span>პროგრამის წესები და პროგრესია</span><span class="arr">›</span></summary><div class="nutbody">${PROG_TR.rules.map(([a, b]) => `<div class="nrow"><span>${esc(a)}</span><span class="nv">${esc(b)}</span></div>`).join('')}</div>`;
+  { let done = false; try { done = !!localStorage.getItem(PROG_FLAG); } catch (e) {}
+    $('#progCard').hidden = done; $('#progRules').hidden = !done; }
+  $('#progCard').onclick = loadProgram;
+  $('#progReload').onclick = () => { closeSheet('#setSheet'); loadProgram(); };
   showTab(store.get('mt_tab', 'log'));
 
   // ---------- Update check (home-screen apps on iPhone keep the old page cached) ----------
-  const APP_VERSION = '2026.12.09-3';
+  const APP_VERSION = '2026.12.09-6';
   let newVer = null;
   async function checkUpdate() {
     if (!/^https?:/.test(location.protocol)) return;
